@@ -1,4 +1,4 @@
-import { foursquareResponseMapper, tickermasterResponseMapper, yelpResponseMapper } from '../../src/utils/apiService';
+import { foursquareResponseMapper, ticketmasterResponseMapper, yelpResponseMapper } from '../../src/utils/apiService';
 import { EventSourceEnum, FoursquareResponse, TicketmasterResponse, YelpResponse } from '../../src/types/event'
 
 describe('apiService Mappers', () => {
@@ -59,7 +59,7 @@ describe('apiService Mappers', () => {
     });
   });
 
-  describe('tickermasterResponseMapper', () => {
+  describe('ticketmasterResponseMapper', () => {
     test('should map Ticketmaster response to TicketmasterEvent array', () => {
       const mockResponse: TicketmasterResponse = {
         _embedded: {
@@ -155,7 +155,7 @@ describe('apiService Mappers', () => {
         }
       };
 
-      const result = tickermasterResponseMapper(mockResponse);
+      const result = ticketmasterResponseMapper(mockResponse);
       expect(result).toEqual([
         {
           id: 'tm-taylor-swift-eras-tour',

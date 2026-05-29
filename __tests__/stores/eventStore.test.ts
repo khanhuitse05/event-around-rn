@@ -206,6 +206,17 @@ describe('EventStore', () => {
     expect(store.selectedEventError).toBe('Event not found');
   });
 
+  test('should clear error when selected event is found after previous failure', () => {
+    store.events = mockEvents;
+    store.getSelectedEvent('invalid-id', EventSourceEnum.YELP);
+    expect(store.selectedEventError).toBe('Event not found');
+
+    store.getSelectedEvent('fsq-weekend-market-brisbane', EventSourceEnum.FOURSQUARE);
+
+    expect(store.selectedEvent).toEqual(mockEvents[0]);
+    expect(store.selectedEventError).toBeNull();
+  });
+
   test('should clear selected event and error', () => {
     store.events = mockEvents;
     store.selectedEvent = mockEvents[0];

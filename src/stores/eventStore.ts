@@ -1,4 +1,4 @@
-import { makeAutoObservable } from 'mobx';
+import { makeAutoObservable, runInAction } from 'mobx';
 
 import { Event, EventSourceEnum } from '../types/event';
 import { getEvents } from '../services/apiService';
@@ -6,13 +6,13 @@ import { getEvents } from '../services/apiService';
 export class EventStore {
   events: Event[] = [];
 
-  selectedEvent: Event | null = null
-  
+  selectedEvent: Event | null = null;
+
   loading: boolean = false;
 
   error: string | null = null;
 
-  selectedEventError: string | null = null
+  selectedEventError: string | null = null;
 
   constructor() {
     makeAutoObservable(this);
@@ -24,38 +24,43 @@ export class EventStore {
 
     try {
       const response = await getEvents();
-      this.events = response.events;
-    } catch(err) {
-      this.error = err instanceof Error ? err.message : 'Unknown error';
+      runInAction(() => {
+        this.events = response.events;
+      });
+    } catch (err) {
+      runInAction(() => {
+        this.error = err instanceof Error ? err.message : 'Unknown error';
+      });
     } finally {
-      this.loading = false;
+      runInAction(() => {
+        this.loading = false;
+      });
     }
   }
 
   get eventsByCategory(): Record<string, Event[]> {
-    return this.events.reduce((acc, crr) => {
-      if(acc[crr.category]) {
-        acc[crr.category] = [
-          ...acc[crr.category],
-          crr,
-        ];
+    return this.events.reduce((acc, event) => {
+      if (acc[event.category]) {
+        acc[event.category] = [...acc[event.category], event];
       } else {
-        acc[crr.category] = [crr];
+        acc[event.category] = [event];
       }
       return acc;
     }, {} as Record<string, Event[]>);
   }
 
   getSelectedEvent(id: string, source: EventSourceEnum) {
-    this.selectedEvent = this.events.find(event => event.id === id && event.source === source) ?? null
-    if(!this.selectedEvent) {
-      this.selectedEventError = "Event not found"
+    this.selectedEvent = this.events.find(event => event.id === id && event.source === source) ?? null;
+    if (!this.selectedEvent) {
+      this.selectedEventError = 'Event not found';
+    } else {
+      this.selectedEventError = null;
     }
   }
 
   clearSelectedEvent() {
-    this.selectedEvent = null
-    this.selectedEventError = null
+    this.selectedEvent = null;
+    this.selectedEventError = null;
   }
 }
 

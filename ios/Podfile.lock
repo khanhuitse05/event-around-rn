@@ -1753,7 +1753,7 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - RNReanimated (4.1.0):
+  - RNReanimated (4.1.2):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1776,10 +1776,10 @@ PODS:
     - ReactCodegen
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
-    - RNReanimated/reanimated (= 4.1.0)
+    - RNReanimated/reanimated (= 4.1.2)
     - RNWorklets
     - Yoga
-  - RNReanimated/reanimated (4.1.0):
+  - RNReanimated/reanimated (4.1.2):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1802,10 +1802,10 @@ PODS:
     - ReactCodegen
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
-    - RNReanimated/reanimated/apple (= 4.1.0)
+    - RNReanimated/reanimated/apple (= 4.1.2)
     - RNWorklets
     - Yoga
-  - RNReanimated/reanimated/apple (4.1.0):
+  - RNReanimated/reanimated/apple (4.1.2):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -2266,7 +2266,7 @@ SPEC CHECKSUMS:
   ReactCodegen: 16700ce5938fd79c1ff4c5b5735f10830f2e6bd3
   ReactCommon: 1257efa9d0b07517d8b79bb4055eaefac1204807
   RNGestureHandler: 0397fea67f39d5a2d17fcf4a028e206f7ba098ba
-  RNReanimated: beffc4e8b3d793f438f380fea8f33f3077ad9230
+  RNReanimated: e8e6ad352b23bf457cb569ae44733a5817deb45d
   RNScreens: 824a29c178e253fe8b08fb0b2903195d35f724f2
   RNWorklets: 6811e15dbdf2d61945b4327a249283515c36cde7
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
@@ -2274,4 +2274,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: 1ed546f458264234eb47e890f4bb5e507daedc5b
 
-COCOAPODS: 1.15.2
+COCOAPODS: 1.16.2

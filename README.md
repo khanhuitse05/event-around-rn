@@ -1,100 +1,126 @@
-# Events Around - React Native Code Test
+# Events Around
 
-## Overview
-This is a code test for React Native developers. The purpose of this test is to evaluate your ability to:
-- Work with an existing codebase
-- Implement API integrations
-- Apply styling best practices
-- Create reusable components
-- Transform and aggregate data from multiple sources
-- Write clean, maintainable, testable code using typescript
+A React Native mobile app that aggregates nearby events from Yelp, Ticketmaster, and Foursquare and displays them in a categorized list.
 
-## Project Description
-"Events Around" is a mobile application that displays events happening near a user's location (data will be mocked so accurate location is not relevant). The app aggregates event data from multiple providers (Yelp, Ticketmaster, and Foursquare) and displays them in a categorized list.
+## Features
 
+- **Multi-source event aggregation** — Fetches and normalizes event data from three mock API providers into a unified format
+- **Categorized event list** — Events grouped by category with section headers
+- **Event cards** — Reusable card component with image, date, location, description, and source label
+- **Event details** — Dedicated screen with full event info and source-specific pricing
+- **Pull-to-refresh** — Refresh the event list from the home screen
+- **Loading, error, and empty states** — Graceful UI feedback across the app
+- **Stack navigation** — Navigate from the home list to event details and back
 
-![Example App Screenshot](./example.png)
+## Tech Stack
 
+| Layer | Technology |
+| --- | --- |
+| Framework | React Native 0.79 |
+| Language | TypeScript |
+| Styling | [NativeWind](https://www.nativewind.dev/) (Tailwind CSS for React Native) |
+| State management | [MobX](https://mobx.js.org/) with `mobx-react-lite` |
+| Navigation | React Navigation (stack navigator) |
+| Date formatting | [dayjs](https://day.js.org/) |
+| Testing | Jest |
 
 ## Getting Started
-1. Clone this repository
-2. Install dependencies: `npm install` or `yarn`
-3. Run the app: `npm run ios` or `npm run android`
 
-## Current State
-The app is currently in a minimal state with:
-- A main screen with the title "What's happening around?"
-- An empty events list with "No events found" message
-- Mock API data files for Yelp, Ticketmaster, and Foursquare in "mock-data" folder
+### Prerequisites
 
-## Requirements
+- Node.js >= 18
+- Yarn (recommended) or npm
+- Xcode (iOS) or Android Studio (Android)
 
-### 1. API Integration
-- Create API service modules to fetch event data from the mock JSON files
-- Implement proper error handling and loading states
-- Structure your service code to be easily testable and maintainable
+### Install and run
 
-### 2. Data Transformation
-- Aggregate data from all three sources into a unified format
-- Group events by categories
-- Create utility functions to format dates, prices, and other data
+```bash
+# Install dependencies
+yarn
 
-### 3. UI Implementation
-- Refactor the existing styling to use Tailwind
-- Create a responsive event card component
-- Implement a list view for displaying multiple events
-- Add pull-to-refresh functionality
-- Display appropriate loading/error/empty states
+# Start Metro
+yarn start
 
-### 4. Navigation
-- Implement navigation to an event details screen
-- Create a back navigation pattern
-- Pass appropriate data between screens
+# Run on iOS
+yarn ios
 
-### 5. State Management (MobX)
-- Implement MobX stores for managing application state (UI state, events, locations, favorites,... )
-- Use observable properties and actions for state mutations
-- Implement computed values for derived data (categorized events, filtered results)
-- Ensure UI components react to store changes using observer HOC
-- Avoid MobX-state-tree - use plain MobX classes instead
-
-### 6. Additional Features (Optional, you can do none or as many as you want)
-- Show how you would handle the location to be used by different APIS that can either accept latitude/longitude, and/or zip codes, and/or cities when your location data is an address in this format :
+# Run on Android
+yarn android
 ```
-{
-  "street number": string,
-  "street line": string,
-  "zip": string,
-  "city": string,
-  "country": string,
-}
+
+### Run tests
+
+```bash
+yarn test
 ```
-This does not have to work as data response are mocked, just show how you would handle location to pass it as a parameter to the api queries.
-- In the Event details page, embed a map location of the event.
-- Internationalization/Localization (at least for the interface, it does not matter for the text from event data).
-- Add an ability to add the event to the user calendar
-- Add a save to favorite flowm, storing favorites in local storage.
 
-## Evaluation Criteria
-Your submission will be evaluated on:
-- **Code quality**: Clean, readable, and well-structured code
-- **Component design**: Reusable and well-architected components
-- **State management**: Proper state handling and data flow
-- **Styling**: Consistent and responsive UI
-- **Error handling**: Graceful handling of edge cases
-- **Performance**: Efficient rendering and data processing
-- **Documentation**: Clear comments and documentation
+## Project Structure
 
-## Submission Guidelines
-1. Create a fork of this repository
-2. Complete the required tasks
-3. Submit a pull request
-4. Include a brief explanation of your implementation decisions
+```
+src/
+├── components/
+│   ├── AutoHeightImage/   # Image component that adapts to aspect ratio
+│   ├── Event/             # Event card component
+│   └── EventList/         # SectionList with pull-to-refresh
+├── screens/
+│   ├── HomeScreen.tsx     # Main event list
+│   └── EventDetailsScreen.tsx
+├── services/
+│   └── apiService.ts      # Fetches and aggregates mock API data
+├── stores/
+│   └── eventStore.ts      # MobX store for events state
+├── types/
+│   ├── event.ts           # Event types and API response shapes
+│   └── navigation.ts      # Navigation param types
+└── utils/
+    ├── apiService.ts      # Response mappers (Yelp, Ticketmaster, Foursquare)
+    ├── date.ts            # Date/time formatting
+    └── number.ts          # Price formatting
 
-## Time Expectation
-The test is designed to take approximately 4-6 hours to complete the core requirements. Please focus on quality over quantity.
+mock-data/                 # Mock JSON responses for each provider
+__tests__/                 # Unit tests for stores, services, and utils
+```
 
-## Notes
-- You are free to use any additional libraries that you think are appropriate
-- The mock data is provided in the repository to avoid requiring API keys
-- Feel free to ask questions if anything is unclear
+## Architecture
+
+### Data flow
+
+1. `HomeScreen` triggers `eventStore.fetchEvents()` on mount.
+2. `apiService.getEvents()` loads mock JSON from Yelp, Ticketmaster, and Foursquare, maps each response to a shared `Event` type, and returns the combined list.
+3. `eventStore` holds events, loading, and error state. The `eventsByCategory` computed property groups events for the section list.
+4. `EventList` and `EventDetailsScreen` are wrapped with MobX `observer` and react to store changes.
+
+### Unified event model
+
+Each provider has a distinct API shape. Mapper functions in `src/utils/apiService.ts` transform provider-specific responses into a common `Event` interface, with source-specific fields for pricing:
+
+- **Yelp** — `estimatedCost`
+- **Foursquare** — `price`
+- **Ticketmaster** — `priceRanges`
+
+### Navigation
+
+Stack navigator with two screens:
+
+- **Home** — Event list grouped by category
+- **Details** — Receives `id` and `source` params to look up the selected event from the store
+
+## Mock Data
+
+Event data is served from static JSON files in `mock-data/` to avoid requiring real API keys:
+
+- `yelp.json`
+- `ticketmaster.json`
+- `foursquare.json`
+
+The API service simulates network latency with a 1-second delay.
+
+## Possible Enhancements
+
+These were listed as optional in the original spec and are not yet implemented:
+
+- Location parameter handling for APIs that accept lat/long, zip, or city
+- Embedded map on the event details screen
+- Internationalization / localization
+- Add event to device calendar
+- Favorites with local storage persistence

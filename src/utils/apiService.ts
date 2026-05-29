@@ -18,7 +18,7 @@ export const yelpResponseMapper = (response: YelpResponse): YelpEvent[] => {
   }));
 };
 
-export const tickermasterResponseMapper = (response: TicketmasterResponse): TicketmasterEvent[] => {
+export const ticketmasterResponseMapper = (response: TicketmasterResponse): TicketmasterEvent[] => {
   const {events} = response._embedded;
 
   return events.map(event => {

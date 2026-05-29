@@ -4,4 +4,12 @@ export const formatPrice = (value: number): string => {
   }
 
   return value.toLocaleString('en-US');
-}
+};
+
+export const formatPriceLevel = (level: number): string => {
+  if (level <= 0) {
+    return 'N/A';
+  }
+
+  return '$'.repeat(Math.min(level, 4));
+};

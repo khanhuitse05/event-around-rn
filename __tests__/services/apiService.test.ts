@@ -1,5 +1,5 @@
 import { getEvents } from '../../src/services/apiService';
-import { foursquareResponseMapper, tickermasterResponseMapper, yelpResponseMapper } from '../../src/utils/apiService';
+import { foursquareResponseMapper, ticketmasterResponseMapper, yelpResponseMapper } from '../../src/utils/apiService';
 import { EventSourceEnum } from '../../src/types/event';
 import foursquareJson from '../../mock-data/foursquare.json';
 import ticketmasterJson from '../../mock-data/ticketmaster.json';
@@ -7,7 +7,7 @@ import yelpJson from '../../mock-data/yelp.json';
 
 jest.mock('../../src/utils/apiService', () => ({
   foursquareResponseMapper: jest.fn(),
-  tickermasterResponseMapper: jest.fn(),
+  ticketmasterResponseMapper: jest.fn(),
   yelpResponseMapper: jest.fn(),
 }));
 
@@ -144,13 +144,13 @@ describe('apiService', () => {
     ];
 
     (foursquareResponseMapper as jest.Mock).mockReturnValue(mockFoursquareEvents);
-    (tickermasterResponseMapper as jest.Mock).mockReturnValue(mockTicketmasterEvents);
+    (ticketmasterResponseMapper as jest.Mock).mockReturnValue(mockTicketmasterEvents);
     (yelpResponseMapper as jest.Mock).mockReturnValue(mockYelpEvents);
 
     const result = await getEvents();
 
     expect(foursquareResponseMapper).toHaveBeenCalledWith(foursquareJson);
-    expect(tickermasterResponseMapper).toHaveBeenCalledWith(ticketmasterJson);
+    expect(ticketmasterResponseMapper).toHaveBeenCalledWith(ticketmasterJson);
     expect(yelpResponseMapper).toHaveBeenCalledWith(yelpJson);
 
     expect(result).toEqual({
@@ -165,13 +165,13 @@ describe('apiService', () => {
 
   test('should handle empty JSON data', async () => {
     (foursquareResponseMapper as jest.Mock).mockReturnValue([]);
-    (tickermasterResponseMapper as jest.Mock).mockReturnValue([]);
+    (ticketmasterResponseMapper as jest.Mock).mockReturnValue([]);
     (yelpResponseMapper as jest.Mock).mockReturnValue([]);
 
     const result = await getEvents();
 
     expect(foursquareResponseMapper).toHaveBeenCalledWith(foursquareJson);
-    expect(tickermasterResponseMapper).toHaveBeenCalledWith(ticketmasterJson);
+    expect(ticketmasterResponseMapper).toHaveBeenCalledWith(ticketmasterJson);
     expect(yelpResponseMapper).toHaveBeenCalledWith(yelpJson);
 
     expect(result).toEqual({ events: [] });
@@ -191,7 +191,7 @@ describe('apiService', () => {
       },
     ];
     (foursquareResponseMapper as jest.Mock).mockReturnValue([]);
-    (tickermasterResponseMapper as jest.Mock).mockReturnValue([]);
+    (ticketmasterResponseMapper as jest.Mock).mockReturnValue([]);
     (yelpResponseMapper as jest.Mock).mockReturnValue(mockEvents);
 
     const promise = getEvents();

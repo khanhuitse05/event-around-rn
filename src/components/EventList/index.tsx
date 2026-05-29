@@ -2,7 +2,7 @@ import { ActivityIndicator, RefreshControl, SectionList, SectionListRenderItem, 
 import React from 'react';
 import { observer } from 'mobx-react-lite';
 
-import {Event} from '../Event';
+import { Event } from '../Event';
 import { Event as EventType } from '../../types/event';
 import { eventStore } from '../../stores';
 
@@ -19,29 +19,36 @@ export const EventList = observer(({ onViewEventDetails }: EventListProps) => {
 
   const renderHeader = () => <Text className="text-xl font-bold color-gray-950 mb-2">What's happening around?</Text>;
 
-  const renderSectionHeader = ({ section: { category } }: { section: SectionType }) => <Text className="text-lg font-bold color-gray-950 my-2">{category}</Text>;
+  const renderSectionHeader = ({ section: { category } }: { section: SectionType }) => (
+    <Text className="text-lg font-bold color-gray-950 my-2">{category}</Text>
+  );
 
   const onRefresh = () => {
     eventStore.fetchEvents();
   };
 
-  if(eventStore.loading) {
-    return <ActivityIndicator className='my-2' />;
+  const isInitialLoad = eventStore.loading && eventStore.events.length === 0;
+
+  if (isInitialLoad) {
+    return <ActivityIndicator className="my-2" />;
   }
 
-  if(eventStore.error) {
+  if (eventStore.error && eventStore.events.length === 0) {
     return <Text className="text-md font-semibold text-center color-red-500 mt-2">{eventStore.error}</Text>;
   }
+
+  const sections = Object.entries(eventStore.eventsByCategory)
+    .sort(([categoryA], [categoryB]) => categoryA.localeCompare(categoryB))
+    .map(([category, events]) => ({
+      category,
+      data: events,
+    })) as SectionType[];
 
   return (
     <SectionList
       contentContainerClassName="p-4 bg-white"
-      sections={
-        Object.entries(eventStore.eventsByCategory).map(([category, events]) => ({
-          category,
-          data: events,
-        })) as SectionType[]
-      }
+      sections={sections}
+      keyExtractor={(item) => `${item.source}-${item.id}`}
       renderItem={renderItem}
       ListEmptyComponent={renderEmpty}
       ItemSeparatorComponent={renderSeparator}
